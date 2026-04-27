@@ -49,8 +49,7 @@ class Binary(nn.Module):
         Returns:
             torch.Tensor: Binary regularization term.
         """
-        regularization = self.parameter * (torch.mean(torch.mul(torch.square(x - self.min_v), torch.square(x - self.max_v))))
-        return regularization
+        pass
 
 class Transmittance(nn.Module):
     r"""
@@ -93,8 +92,7 @@ class Transmittance(nn.Module):
         Returns:
             torch.Tensor: Transmittance regularization term.
         """
-        transmittance = self.parameter * (torch.square(torch.div(torch.sum(x), torch.numel(x)) - self.t))
-        return transmittance
+        pass
 
 class Correlation(nn.Module):
     r"""
@@ -135,15 +133,7 @@ class Correlation(nn.Module):
         Returns:
             torch.Tensor: Correlation regularization term.
         """
-        x, y = inputs
-        x_reshaped = x.view(self.batch_size, -1)
-        y_reshaped = y.view(self.batch_size, -1)
-
-        Cxx = torch.mm(x_reshaped, x_reshaped.t()) / self.batch_size
-        Cyy = torch.mm(y_reshaped, y_reshaped.t()) / self.batch_size
-
-        loss = torch.norm(Cxx - Cyy, p=2)
-        return loss
+        pass
 
 class KLGaussian(nn.Module):
     r"""
@@ -186,12 +176,7 @@ class KLGaussian(nn.Module):
         Returns:
             torch.Tensor: KL divergence regularization term.
         """
-        z_mean = torch.mean(y, 0)
-        z_log_var = torch.log(torch.std(y, 0))
-        kl_loss = -0.5 * torch.mean(
-            z_log_var - torch.log(self.stddev*torch.ones_like(z_log_var)) - (torch.exp(z_log_var) + torch.pow(z_mean - self.mean, 2)) / (
-                    self.stddev ** 2) + 1)
-        return kl_loss
+        pass
 
 class MinVariance(nn.Module):
     r"""
@@ -231,9 +216,7 @@ class MinVariance(nn.Module):
         Returns:
             torch.Tensor: Minimum variance regularization term.
         """
-        std_dev = torch.std(y, dim=0)
-        var_loss = torch.norm(std_dev, 2)
-        return var_loss
+        pass
 
 
 

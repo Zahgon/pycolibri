@@ -37,7 +37,7 @@ class DCT2D:
         Returns:
             torch.Tensor: The 2D DCT of the input image.
         """
-        return dct.dct_2d(x, norm=self.norm)
+        pass
 
     def inverse(self, x):
         r"""Computes the inverse 2D DCT of the input image.
@@ -48,4 +48,4 @@ class DCT2D:
         Returns:
             torch.Tensor: The inverse 2D DCT of the input image.
         """
-        return dct.idct_2d(x, norm=self.norm)
+        pass

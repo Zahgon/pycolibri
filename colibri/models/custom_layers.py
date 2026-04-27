@@ -35,19 +35,7 @@ class Activation(nn.Module):
         Returns:
             nn.Module: Activation function
         """
-
-        activations = {
-            "relu": nn.ReLU(),
-            "sigmoid": nn.Sigmoid(),
-            "softmax": nn.Softmax(dim=1),
-            "tanh": nn.Tanh(),
-            "identity": nn.Identity(),
-        }
-
-        if name in activations.keys():
-            return activations[name]
-        else:
-            raise ValueError(f"Unknown activation function: {name}")
+        pass
         
     def forward(self, x):
         """
@@ -59,7 +47,7 @@ class Activation(nn.Module):
         Returns:
             torch.Tensor: Output tensor.
         """
-        return self.act_fn(x)
+        pass
 
 class convBlock(nn.Module):
     """Convolutional Block
@@ -122,9 +110,7 @@ class convBlock(nn.Module):
         Returns:
             torch.Tensor: Output tensor
         """
-        for layer in self.layers:
-            x = layer(x)
-        return x
+        pass
 
     def build_layer(self, c, params, factor):
         """
@@ -138,23 +124,7 @@ class convBlock(nn.Module):
         Returns:
             nn.Module: Layer
         """
-        num_features = params["out_channels"]
-        batch_norm_params = dict(num_features=num_features)
-
-        params_mapping = {
-            "C": (nn.Conv2d, params),
-            "B": (nn.BatchNorm2d, batch_norm_params),
-            "R": (nn.ReLU, None),
-            "U": (nn.Upsample, dict(size=(factor, factor))),
-            "M": (nn.MaxPool2d, dict(kernel_size=(factor, factor))),
-            "A": (nn.AvgPool2d, dict(kernel_size=(factor, factor))),
-        }
-
-        if c in params_mapping.keys():
-            layer, params = params_mapping[c]
-            return layer(**params) if params else layer()
-        else:
-            raise ValueError(f"Unknown layer type: {c}")
+        pass
 
 
 class downBlock(nn.Module):
@@ -175,7 +145,7 @@ class downBlock(nn.Module):
         self.pool_conv = convBlock(in_channels, out_channels, mode="MCBRCBR")
 
     def forward(self, x):
-        return self.pool_conv(x)
+        pass
 
 
 class upBlock(nn.Module):
@@ -209,16 +179,7 @@ class upBlock(nn.Module):
         Returns:
             torch.Tensor: Output tensor
         """
-        x1 = self.up(x1)
-        # input is CHW
-        diffY = x2.shape[-2] - x1.shape[-2]
-        diffX = x2.shape[-1] - x1.shape[-1]
-
-        x1 = nn.functional.pad(
-            x1, (diffX // 2, diffX - diffX // 2, diffY // 2, diffY - diffY // 2)
-        )
-
-        return self.conv_block(torch.cat([x2, x1], dim=1))
+        pass
 
 
 class upBlockNoSkip(nn.Module):
@@ -250,9 +211,7 @@ class upBlockNoSkip(nn.Module):
 
             torch.Tensor: Output tensor
         """
-        x1 = self.up(x1)
-        # input is CHW
-        return self.conv_block(x1)
+        pass
 
 
 class outBlock(nn.Module):
@@ -280,5 +239,4 @@ class outBlock(nn.Module):
         Returns:
             torch.Tensor: Output tensor
         """
-        x = self.conv(x)
-        return self.act(x)
+        pass

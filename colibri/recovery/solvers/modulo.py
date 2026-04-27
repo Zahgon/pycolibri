@@ -55,29 +55,4 @@ class L2L2SolverModulo(Solver):
 
     def solve(self, xtilde, rho, normalize=True):
 
-        if xtilde is None:
-            rho = 0.0
-            xtilde = torch.zeros_like(self.DTMDy)
-        
-        psi = self.DTMDy + (rho / 2) * xtilde
-        dct_psi = dct.dct_2d(psi, norm='ortho')
-
-        NX, MX = dct_psi.shape[-1], dct_psi.shape[-2]
-        I, J = torch.meshgrid(torch.arange(0, MX), torch.arange(0, NX), indexing="ij")
-        I, J = I.to(dct_psi.device), J.to(dct_psi.device)
-
-        I, J = I.unsqueeze(0).unsqueeze(0), J.unsqueeze(0).unsqueeze(0)
-
-        denom = 2 * ( ( rho / 4 ) + 2 - ( torch.cos(torch.pi * I / MX ) + torch.cos(torch.pi * J / NX ) ) )
-        denom = denom.to(dct_psi.device)
-
-        dct_phi = dct_psi / denom
-        dct_phi[..., 0, 0] = 0
-
-        phi = dct.idct_2d(dct_phi, norm='ortho')
-
-        if normalize:
-            phi = phi - phi.min()
-            phi = phi / phi.max()
-
-        return phi
+        pass

@@ -27,9 +27,7 @@ class L2(torch.nn.Module):
         Returns:
             torch.Tensor: The L2 fidelity term.
         """
-        r = H(x) - y
-        r = r.reshape(r.shape[0],-1)
-        return 1/2*torch.norm(r,p=2,dim=1)**2
+        pass
     
     def grad(self, x, y, H=None, transform=None):
         r'''
@@ -46,10 +44,7 @@ class L2(torch.nn.Module):
         Returns:
             torch.Tensor: Gradient of the L1 fidelity term. 
         '''
-        x = x.requires_grad_()
-        norm = self.forward(x,y,H)
- 
-        return torch.autograd.grad(norm, x, create_graph=True, grad_outputs=torch.ones_like(norm))[0]
+        pass
 
 
 class L1(torch.nn.Module):
@@ -73,9 +68,7 @@ class L1(torch.nn.Module):
         Returns:
             torch.Tensor: The L1 fidelity term.
         """
-        r = H(x) - y
-        r = r.reshape(r.shape[0],-1)
-        return torch.norm(r, p=1, dim=1)
+        pass
         # return 1/2*torch.norm( H(x) - y,p=2,)**2
     
     def grad(self, x, y, H=None, transform=None):
@@ -93,7 +86,4 @@ class L1(torch.nn.Module):
         Returns:
             torch.Tensor: Gradient of the L1 fidelity term. 
         '''
-        x = x.requires_grad_()
-        norm = self.forward(x,y,H)
- 
-        return torch.autograd.grad(norm, x, create_graph=True, grad_outputs=torch.ones_like(norm))[0]
+        pass

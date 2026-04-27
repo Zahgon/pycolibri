@@ -97,19 +97,4 @@ class Autoencoder(nn.Module):
         Returns:
             torch.Tensor: output tensor
         """
-
-        x = self.inc(inputs)
-
-        for down in self.downs:
-            x = down(x)
-
-        xl = self.bottle(x)
-        x = xl
-
-        for up in self.ups:
-            x = up(x)
-
-        if get_latent:
-            return self.outc(x), xl
-        else:
-            return self.outc(x)
+        pass

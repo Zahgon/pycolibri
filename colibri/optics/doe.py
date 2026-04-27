@@ -86,16 +86,7 @@ class SingleDOESpectral(BaseOpticsLayer):
         super(SingleDOESpectral, self).__init__(learnable_optics=height_map, sensing=self.convolution, backward=self.deconvolution)
 
     def get_psf(self, height_map=None):
-        if height_map is None:
-            height_map = self.learnable_optics
-        return psf_single_doe_spectral(height_map=height_map, 
-                                        aperture=self.aperture, 
-                                        wavelengths=self.wavelengths,
-                                        source_distance=self.source_distance,
-                                        sensor_distance=self.sensor_distance,
-                                        pixel_size=self.pixel_size,
-                                        refractive_index=self.refractive_index,
-                                        approximation=self.approximation)
+        pass
     
     
     def convolution(self, x, height_map):
@@ -107,10 +98,7 @@ class SingleDOESpectral(BaseOpticsLayer):
         Returns:
             torch.Tensor: Output tensor with shape (B, 1, M, N) 
         """
-
-        psf = self.get_psf(height_map)
-        field = convolutional_sensing(x, psf, domain=self.domain)
-        return self.sensor_spectral_sensitivity(field)
+        pass
 
 
     def deconvolution(self, x, height_map, alpha=1e-3):
@@ -122,10 +110,7 @@ class SingleDOESpectral(BaseOpticsLayer):
         Returns:
             torch.Tensor: Output tensor with shape (B, L, M, N) 
         """
-
-        psf = self.get_psf(height_map)
-        x = self.sensor_spectral_sensitivity(x)
-        return wiener_filter(x, psf, alpha)
+        pass
     
 
     def forward(self, x, type_calculation="forward"):
@@ -140,5 +125,4 @@ class SingleDOESpectral(BaseOpticsLayer):
         Raises:
             ValueError: If type_calculation is not "forward", "backward" or "forward_backward"
         """
-
-        return super(SingleDOESpectral, self).forward(x, type_calculation)
+        pass

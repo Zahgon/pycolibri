@@ -41,8 +41,5 @@ class Modulo(BaseOpticsLayer):
         Returns:
             torch.Tensor: Output tensor with shape (B, L, M, N)
         """
-        if type_calculation == "backward":
-            raise ValueError("The modulo operator does not have a backward pass")
-
-        return super(Modulo, self).forward(x, type_calculation)
+        pass
         

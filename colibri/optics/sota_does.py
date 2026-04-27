@@ -31,10 +31,7 @@ def spiral_refractive_index(wavelength):
         val: Refractive index - 1
 
     """
-    wavelength = (wavelength * 1e6)
-    IdLens = 1.5375+0.00829045*wavelength**(-2)-0.000211046*wavelength**(-4)
-    val = IdLens-1
-    return val
+    pass
 
 
 def spiral_doe(M: int, N: int, number_spirals: int, radius: float, focal: float, start_w = 450e-9, end_w = 650e-9):
@@ -60,16 +57,7 @@ def spiral_doe(M: int, N: int, number_spirals: int, radius: float, focal: float,
         torch.Tensor: Height map of the spiral DOE
         torch.Tensor: Aperture of the spiral DOE
     """
-    pixel_size = (2*radius)/np.min([M, N]) 
-    r, theta = get_spatial_coords(M = M, N = N, pixel_size = pixel_size, type='polar')
-    aperture = circular_aperture(M = M, N = N, radius = radius, pixel_size = pixel_size)
-    theta = torch.remainder(theta + torch.pi, 
-                            (2 * torch.pi / number_spirals))
-    lt = start_w + (end_w - start_w) * number_spirals * theta / 2 / torch.pi
-    n = torch.true_divide((torch.sqrt(r**2 + focal**2) - focal), lt)  # Constructive interference
-    n = torch.ceil(n+1e-6)
-    height_map = (n * lt - (torch.sqrt(r**2 + focal**2) - focal)) / spiral_refractive_index(wavelength=lt)  # Heights
-    return height_map * aperture, aperture
+    pass
 
 
 

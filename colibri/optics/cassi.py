@@ -68,8 +68,7 @@ class SD_CASSI(BaseOpticsLayer):
         Raises:
             ValueError: If type_calculation is not "forward", "backward" or "forward_backward"
         """
-
-        return super(SD_CASSI, self).forward(x, type_calculation)
+        pass
 
 class DD_CASSI(BaseOpticsLayer):
     r"""
@@ -135,8 +134,7 @@ class DD_CASSI(BaseOpticsLayer):
         Raises:
             ValueError: If type_calculation is not "forward", "backward" or "forward_backward"
         """
-
-        return super(DD_CASSI, self).forward(x, type_calculation)
+        pass
 
 
 class C_CASSI(BaseOpticsLayer):
@@ -204,7 +202,6 @@ class C_CASSI(BaseOpticsLayer):
         Raises:
             ValueError: If type_calculation is not "forward", "backward" or "forward_backward"
         """
-
-        return super(C_CASSI, self).forward(x, type_calculation)
+        pass
 
         

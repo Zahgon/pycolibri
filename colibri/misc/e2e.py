@@ -50,8 +50,5 @@ class E2E(nn.Module):
             torch.Tensor: Output tensor with shape (B, L, M, N).
 
         """
-        y      = self.optical_layer(x) # y = A(x)
-        x_init = self.optical_layer(y, type_calculation="backward") # x_init = A^T(y)
-        x_hat  = self.decoder(x_init)                  # x_hat = R(x_init)
-        return x_hat
+        pass
 

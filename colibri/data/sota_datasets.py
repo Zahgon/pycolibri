@@ -27,18 +27,7 @@ class CaveDataset():
         r"""
         Downloads the dataset from the specified URL and extracts it to the specified path.
         """
-
-        zip_path = self.path + ".zip"
-        if not os.path.exists(self.path):
-            r = requests.get(self.url, allow_redirects=True)
-            with open(zip_path, 'wb') as zip_file:
-                zip_file.write(r.content)
-
-            with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-                zip_ref.extractall(self.path)
-            os.remove(zip_path)
-        else:
-            print('Dataset already downloaded')
+        pass
 
     def get_list_paths(self):
         r"""
@@ -49,11 +38,7 @@ class CaveDataset():
         Returns:
             list: A list of cave filenames.
         """
-
-        path_files = []
-        for name in os.listdir(self.path):
-            path_files.append(os.path.join(self.path, name, name))
-        return path_files
+        pass
 
     def load_item(self, filename: str) -> dict:
         r"""
@@ -63,23 +48,4 @@ class CaveDataset():
         Returns:
             dict: A dictionary containing the input and output data of the sample.
         """
-        name = os.path.basename(filename).replace('_ms', '')
-
-        spectral_image = []
-        for i in range(1, self.num_channels + 1):
-            spectral_band_filename = os.path.join(filename, f'{name}_ms_{i:02d}.png')
-            spectral_band = np.array(Image.open(spectral_band_filename))
-            if len(spectral_band.shape) > 2:
-                spectral_band = spectral_band[..., :3].mean(axis=-1)
-            spectral_band = spectral_band / (2 ** 16 - 1)
-            spectral_image.append(spectral_band.astype(np.float32))  # [np.newaxis, ...]
-        spectral_image = np.stack(spectral_image, axis=0)  # [np.newaxis, ...]
-
-        rgb_image = np.array(Image.open(os.path.join(filename, f'{name}_RGB.bmp'))) / 255.
-        rgb_image = np.transpose(rgb_image, (2, 0, 1))  # [np.newaxis, ...]
-        rgb_image = rgb_image.astype(np.float32)
-
-        rgb_image = torch.from_numpy(rgb_image)
-        spectral_image = torch.from_numpy(spectral_image)
-
-        return dict(input=rgb_image, output=spectral_image)
+        pass

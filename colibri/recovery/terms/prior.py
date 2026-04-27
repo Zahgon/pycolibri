@@ -36,8 +36,7 @@ class Sparsity(torch.nn.Module):
         Returns:
             torch.Tensor: Sparsity term.
         """
-        x = self.transform.forward(x)
-        return torch.norm(x, 1)**2
+        pass
     
     def prox(self, x, _lambda, type="soft"):
         r"""
@@ -51,31 +50,15 @@ class Sparsity(torch.nn.Module):
         Returns:
             torch.Tensor: Proximal operator of the sparsity term.
         """
-        
-        x = x.requires_grad_()
-        x = self.transform.forward(x)
-
-        if type == 'soft':
-            x = torch.sign(x)*torch.max(torch.abs(x) - _lambda, torch.zeros_like(x))
-        elif type == 'hard':
-            x = x*(torch.abs(x) > _lambda)
-        
-        x = self.transform.inverse(x)
-        return x
+        pass
         
     def transform(self, x):
         
-        if self.transform is not None:
-            return self.transform.forward(x)
-        else:
-            return x
+        pass
     
     def inverse(self, x):
         
-        if self.transform is not None:
-            return self.transform.inverse(x)
-        else:
-            return x
+        pass
         
         
     

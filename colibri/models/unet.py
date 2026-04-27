@@ -78,19 +78,4 @@ class Unet(nn.Module):
         Returns:
             torch.Tensor: Output tensor
         """
-        outputs = []
-
-        x = self.inc(x)
-
-        outputs.append(x)
-
-        for down in self.downs:
-            x = down(x)
-            outputs.append(x)
-
-        x = self.bottle(x)
-
-        for up in self.ups:
-            x = up(x, outputs.pop())
-
-        return self.outc(x)
+        pass

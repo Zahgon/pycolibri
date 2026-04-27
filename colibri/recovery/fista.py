@@ -68,30 +68,4 @@ class Fista(nn.Module):
         Returns:
             torch.Tensor: The reconstructed image.
         """
-
-        if x0 is None:
-            x0 = torch.zeros_like(y)
-
-        x = x0
-        t = 1
-        z = x.clone()
-
-        for i in range(self.max_iters):
-            x_old = x.clone()
-
-            # gradient step
-            x = z - self.alpha * self.fidelity.grad(z, y, self.H) 
-
-            # proximal step
-            x = self.prior.prox(x, self._lambda)
-
-            # FISTA step
-            t_old = t
-            t = (1 + (1 + 4 * t_old**2) ** 0.5) / 2
-            z = x + ((t_old - 1) / t) * (x - x_old)
-            
-            if verbose:
-                error = self.fidelity.forward(x, y, self.H).item()
-                print("Iter: ", i, "fidelity: ", error)
-
-        return x
+        pass

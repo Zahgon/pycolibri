@@ -60,5 +60,5 @@ class SPC(BaseOpticsLayer):
         Returns:
             torch.Tensor: Output tensor after measurement of size (B, S, L).
         """
-        return super(SPC, self).forward(x, type_calculation)
+        pass
         

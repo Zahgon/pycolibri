@@ -608,11 +608,7 @@ def gaussian_noise(y: torch.Tensor, snr: float) -> torch.Tensor:
     Returns:
         torch.Tensor: Noisy image tensor with the same shape as input.
     """
-    noise = torch.zeros_like(y)
-    sigma_per_channel = torch.sum(torch.pow(y, 2), dim=(2, 3), keepdim=True) / (
-                torch.numel(y[0, 0, ...]) * 10 ** (snr / 10))
-    noise = torch.randn_like(y) * torch.sqrt(sigma_per_channel)
-    return y + noise
+    pass
 
 
 def fourier_conv(image: torch.Tensor, psf: torch.Tensor) -> torch.Tensor:

@@ -48,12 +48,4 @@ class L2L2SolverSPC(Solver):
 
     def solve(self, xtilde, rho):
 
-        H_adjoint = self.HtH  + rho * torch.eye(self.H.shape[1])
-        H_adjoint = torch.inverse(H_adjoint)
-
-        b, c, h, w = xtilde.size()
-        x_hat = forward_spc( self.Hty + rho * xtilde, H_adjoint)
-        x_hat = x_hat.permute(0, 2, 1)
-        x_hat = x_hat.view(b, c, h, w)
-
-        return x_hat
+        pass

@@ -57,7 +57,7 @@ class DefaultTransform:
         Returns:
             object: Transformed data.
         """
-        return self.transform_dict['default'](data)
+        pass
 
 
 class CustomDataset(Dataset):

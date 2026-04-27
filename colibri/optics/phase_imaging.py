@@ -80,7 +80,7 @@ class CodedPhaseImaging(BaseOpticsLayer):
         Returns:
             torch.Tensor: Intensity of the input tensor with shape (B, M, N)
         """
-        return torch.abs(x)**2
+        pass
 
     def forward(self, x: torch.Tensor, type_calculation: str = "forward", intensity: bool = False)->torch.Tensor:
         r"""
@@ -94,8 +94,5 @@ class CodedPhaseImaging(BaseOpticsLayer):
         Raises:
             ValueError: If type_calculation is not "forward", "backward" or "forward_backward"
         """
-        y = super(CodedPhaseImaging, self).forward(x, type_calculation)
-        if intensity:
-            y = self.intensity(y)
-        return y
+        pass
 

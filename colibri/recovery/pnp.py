@@ -75,39 +75,6 @@ class PnP_ADMM(nn.Module):
         Returns:
             torch.Tensor: The reconstructed image.
         """
-
-        # Initialize the solution
-        if self.solver == "close":
-            ClosedSolution = get_solver(self.acquisition_model)
-            x_solver = ClosedSolution(y, self.acquisition_model)
-
-        else:
-            GradientDescent = lambda x, xt: x - self.alpha * self.fidelity.grad(x, y, self.H)  - self.rho * (x - xt)
-            x_solver = GradientDescent
-
-        if x0 is None:
-            x0 = torch.zeros_like(y)
-        
-        u_t = torch.zeros_like(x0)
-        v_t = x0
-
-        for i in range(self.max_iters):
-
-            # x-subproblem update
-            xtilde = v_t - u_t
-            x_t    = x_solver(xtilde, self.rho) if self.solver == "close" else x_solver(x_t, xtilde)
-
-            # v-subproblem update
-            vtilde = x_t + u_t
-            v_t    = self.prior.prox(vtilde, self._lambda)
-
-            # u-subproblem update
-            u_t = u_t + x_t - v_t
-
-            if verbose:
-                error = self.fidelity.forward(x_t, y, self.H).item()
-                print("Iter: ", i, "fidelity: ", error)
-
-        return v_t
+        pass
 
 

@@ -3,20 +3,16 @@ import numpy as np
 
 
 def g(x, alpha, mu, sigma1, sigma2):
-    sigma = (x < mu) * sigma1 + (x >= mu) * sigma2
-    return alpha * np.exp((x - mu) ** 2 / (-2 * (sigma ** 2)))
+    pass
 
 
-def component_x(x): return g(x, 1.056, 5998, 379, 310) + \
-    g(x, 0.362, 4420, 160, 267) + g(x, -0.065, 5011, 204, 262)
+pass
 
 
-def component_y(x): return g(x, 0.821, 5688, 469, 405) + \
-    g(x, 0.286, 5309, 163, 311)
+pass
 
 
-def component_z(x): return g(x, 1.217, 4370, 118, 360) + \
-    g(x, 0.681, 4590, 260, 138)
+pass
 
 
 def xyz_from_xy(x, y):
@@ -80,13 +76,8 @@ class ColourSystem:
         self.A = self.MI / self.wscale[:, np.newaxis]
 
     def get_transform_matrix(self):
-        XYZ = self.cmf
-        RGB = XYZ.T @ self.A.T
-        RGB = RGB / np.sum(RGB, axis=0, keepdims=True)
-        return RGB
+        pass
 
     def spec_to_rgb(self, spec):
         """Convert a spectrum to an rgb value."""
-        M = self.get_transform_matrix()
-        rgb = spec @ M
-        return rgb
+        pass
